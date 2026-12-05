@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+body{width:380px;max-height:560px}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+header h1{font-size:14px;margin:0;flex:1}
+main{padding:4px 12px 12px;overflow:auto;max-height:470px}
+.empty{padding:24px 0;text-align:center}
+</style></head>
+<body>
+<header><h1>Web Highlight</h1><span id="count" class="muted"></span><button id="dash">All highlights</button></header>
+<div id="bk" hidden style="padding:8px 12px;border-bottom:1px solid var(--line)">⚠️ <a href="#" id="bkLink">Set up automatic backup</a></div>
+<main id="list"></main>
+<script src="popup.js" type="module"></script>
+</body></html>

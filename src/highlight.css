@@ -1,0 +1,10 @@
+/* Painted with the CSS Custom Highlight API: no wrapper elements are inserted into the page,
+   so React/Vue re-renders, KaTeX/MathJax layout and page scripts are never disturbed. */
+::highlight(wh-y) { background-color: #fdffb4; color: #111; }
+::highlight(wh-g) { background-color: #c5f5c5; color: #111; }
+::highlight(wh-b) { background-color: #bde3ff; color: #111; }
+::highlight(wh-p) { background-color: #ffcce6; color: #111; }
+::highlight(wh-o) { background-color: #ffd9a8; color: #111; }
+::highlight(wh-note) { text-decoration: underline dotted #c27c00; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+::highlight(wh-active) { background-color: #ffb84d; color: #000; }
+::highlight(wh-flash) { background-color: #ff9933; color: #000; }

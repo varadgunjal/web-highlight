@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>WH stress test</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, options: { ignoreHtmlClass: ".*|", processHtmlClass: "arithmatex" } };</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.getElementById('katex'), {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>body{font:17px/1.6 Georgia,serif;max-width:760px;margin:40px auto;padding:0 20px}</style>
+</head><body>
+<h1>Highlighter stress test</h1>
+<h2>MathJax (arithmatex, same as the book)</h2>
+<p>Data imbalance leads to uneven model capabilities. If simply mixing according to original proportions, English will dominate overwhelmingly and minor languages will barely be learned.</p>
+<p><strong>Temperature sampling</strong> is a more refined method. Set a temperature parameter T, where the sampling probability for language L is <span class="arithmatex">\(p_L \propto n_L^{1/T}\)</span>, where <span class="arithmatex">\(n_L\)</span> is the original data volume for that language. When T=1 this is proportional sampling; as T grows the distribution flattens. LLaMA 2 used temperature sampling around T=0.3.</p>
+<p id="mj2">The softmax with temperature is <span class="arithmatex">\(\mathrm{softmax}(z_i/T) = \frac{e^{z_i/T}}{\sum_j e^{z_j/T}}\)</span> which sharpens the distribution as the temperature drops.</p>
+<h2>KaTeX</h2>
+<div id="katex"><p>The Chinchilla rule of thumb is $D \approx 20N$ tokens for $N$ parameters, and the loss follows $$L(N,D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}$$ with fitted constants α ≈ 0.34 and β ≈ 0.28.</p></div>
+<h2>Symbols &amp; scripts</h2>
+<p id="sym">Unicode: ∑∫∂∇ ≤ ≥ ≠ ∞ — “smart quotes” and ‘single’ — emoji 🚀🔥👩‍💻 — CJK 数据质量决定上限 — RTL مرحبا بالعالم — combining é ñ — code <code>x &lt;= y &amp;&amp; z</code>.</p>
+<h2>Web component (shadow DOM)</h2>
+<p>Before the card. <info-card></info-card> After the card text continues here.</p>
+<h2>Framework re-render</h2>
+<div id="rr"><p>This paragraph is re-rendered by the page script, replacing every DOM node with fresh ones carrying identical text.</p></div>
+<button id="rerender" onclick="const d=document.getElementById('rr'); d.innerHTML=d.innerHTML;">re-render</button>
+<div id="lazy"></div>
+<script>
+customElements.define('info-card', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<style>b{color:#b00}</style><span>Shadow card says: <b>quality over quantity</b> always matters.</span>'; } });
+setTimeout(() => { document.getElementById('lazy').innerHTML = '<p>Lazy: Books are an important source of high-quality long texts and are valuable for training models\' long-range comprehension abilities and knowledge depth. </p>'; }, 2500);
+</script>
+</body></html>

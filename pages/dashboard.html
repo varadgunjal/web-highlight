@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Web Highlight — All highlights</title><link rel="stylesheet" href="common.css">
+<style>
+.wrap{max-width:920px;margin:0 auto;padding:20px}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+header h1{font-size:18px;margin:0;flex:1}
+#q{flex:1;min-width:240px}
+.bar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:16px;font-size:12px}
+.bar label{display:flex;gap:6px;align-items:center}
+.page{margin:18px 0}
+.page h2{font-size:14px;margin:0 0 2px}
+.page .url{font-size:11px;word-break:break-all}
+.mark textarea{width:100%;min-height:54px;margin-top:6px}
+.mark .acts{margin-left:auto;display:flex;gap:6px}
+.mark .acts button{padding:2px 8px;font-size:11px}
+.sw{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.2);padding:0}
+#msg{font-size:12px}
+.warn{color:#d9822b}
+#backupBar.attn{outline:2px solid var(--accent);animation:pulse 1.2s ease-in-out 3}
+@keyframes pulse{50%{outline-color:transparent}}
+body.drop::after{content:"Drop backup files (.json or .json.gz) to import";position:fixed;inset:12px;border:3px dashed var(--accent);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:color-mix(in srgb,var(--bg) 85%,transparent);pointer-events:none}
+</style></head>
+<body><div class="wrap">
+<header>
+  <h1>All highlights</h1>
+  <input id="q" type="search" placeholder="Search text, comments, pages…">
+  <button id="import" title="Select one or more backup files, or drop them anywhere on this page">Import backups…</button>
+  <button id="export" class="primary">Export backup</button>
+  <input id="file" type="file" accept=".json,.gz,application/json,application/gzip" multiple hidden>
+</header>
+<div class="bar">
+  <span id="stats" class="muted"></span>
+  <span id="sync" class="muted"></span>
+  <button id="syncNow">Sync now</button>
+  <label><input type="checkbox" id="showToolbar"> Show toolbar on text selection</label>
+  <label>Default color <span id="colors"></span></label>
+  <span id="msg"></span>
+</div>
+<div class="bar" id="backupBar">
+  <label><input type="checkbox" id="bkOn"> Automatic backup</label>
+  <span id="bkInfo" class="muted"></span>
+  <button id="bkResume" class="primary" hidden>Resume backups</button>
+  <button id="bkPick">Choose folder…</button>
+  <button id="bkNow">Back up now</button>
+</div>
+<div id="list"></div>
+</div>
+<script src="dashboard.js" type="module"></script>
+</body></html>
