@@ -4,9 +4,9 @@ A Chrome extension for highlighting text on any web page and adding comments to 
 
 ## Install
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and pick this folder.
-3. Open the extension's dashboard (toolbar icon → **All highlights**) → **Import backups…** → choose one or more `webhighlights-backup-*.json` files. You can also drag them onto the page. Highlights that appear in several backups are merged by ID, and the newest version wins.
+1. Clone this repo (`git clone https://github.com/varadgunjal/web-highlight`), then open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and pick the cloned folder. Keep the folder where it is, because Chrome runs the extension from it.
+3. Open the extension's dashboard (toolbar icon → **All highlights**) → **Import backups…** → choose one or more `webhighlights-backup-*.json` (or `.json.gz`) files. You can also drag them onto the page. Highlights that appear in several backups are merged by ID, and the newest version wins.
 
 To sync across devices, sign in to Chrome with sync turned on, and leave **Extensions** enabled under *Settings → You and Google → Sync*. Load the extension on each device. Highlights merge automatically.
 
@@ -43,19 +43,20 @@ The old tool wrapped highlighted text in `<span>` elements and saved positions a
 On the dashboard, use **Choose folder…** in the backup row. It opens by itself after install until a folder is set. The extension then keeps **one gzip-compressed file**, `webhighlights-backup.json.gz`, in that folder and rewrites it about 30 seconds after any change.
 - The write is atomic, so the file is never left half-written.
 - It contains the same data as **Export backup**, about 6× smaller. Import accepts `.json.gz` directly, and `gunzip` turns it into plain JSON for the old tool.
+- The dashboard's backup row shows the folder, the file size and when the file was last saved. Unchanged data isn't rewritten, so that time only moves when something changed. **Back up now** forces a write.
 - If Chrome stops allowing access to the folder, the toolbar icon shows **!** and the dashboard shows **Resume backups**.
 
 ## Storage and sync
 
-- **Local:** `chrome.storage.local` (unlimited), one key per page, in compact records. Fields such as `type`/`mediaType` are omitted when they hold default values, and `highlightSource.text` is omitted when it equals `text`. Your 273-mark backup takes about 150 KB locally.
-- **Sync:** `chrome.storage.sync` is capped at about 100 KB in 8 KB items. The whole library is serialized, deflate-compressed and split into chunks. Your current library uses about 45 KB of that.
+- **Local:** `chrome.storage.local` (unlimited), one key per page, in compact records. Fields such as `type`/`mediaType` are omitted when they hold default values, and `highlightSource.text` is omitted when it equals `text`. A library of about 1,800 highlights takes a few MB locally.
+- **Sync:** `chrome.storage.sync` is capped at about 100 KB in 8 KB items. The whole library is serialized, deflate-compressed and split into chunks. A few hundred highlights fit in full. A library of about 1,800 uses nearly all of it, with most long quotes sent as fingerprints.
   - If it outgrows the quota, the longest quotes sync as fingerprints (head, tail and length). The receiving device re-anchors with the fingerprint and restores the full text from the page.
   - If even that isn't enough, only the most recently edited highlights sync. The dashboard says so, and export/import still moves everything.
 - **Merging:** the newest edit wins for each highlight, and deletions travel as tombstones, so two devices can edit at the same time safely.
 
 ## Format compatibility
 
-Export writes `{marks, bookmarks, chromeSettings, pagecontents, aichats}` exactly like the original. All 273 marks in the provided backup round-trip byte-identically. Comments are read from and written to the old tool's own `notes` field (HTML), so they show up in either tool. Fields the old format lacks are added only when used:
+Export writes `{marks, bookmarks, chromeSettings, pagecontents, aichats}` exactly like the original. Existing backups (1,700+ marks tested) round-trip byte-identically. Comments are read from and written to the old tool's own `notes` field (HTML), so they show up in either tool. Fields the old format lacks are added only when used:
 
 - `anchor: {prefix, suffix}`: context used for re-anchoring.
 - `frameUrl`: set for highlights inside iframes.
@@ -74,4 +75,5 @@ node t_trunc.mjs                                                # sync fingerpri
 
 - Highlights in cross-origin iframes are tied to that iframe's path. If a site changes its iframe URL, those highlights won't load.
 - Highlights only show on pages your browser can render. For example, bytebytego course pages need you to be logged in.
+- The old format doesn't record deletions, so importing an older backup brings back highlights you deleted after it was made.
 - If a page's wording changes substantially, highlights can't be found. They stay in the dashboard and are shown as faded in the popup.
